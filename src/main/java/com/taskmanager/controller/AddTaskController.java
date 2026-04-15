@@ -24,7 +24,7 @@ public class AddTaskController extends HttpServlet {
         req.setCharacterEncoding("UTF-8");
         String title = req.getParameter("title");
 
-        // Валідація — не додаємо порожні задачі
+        // валідація без додавання порожніх задач
         if (title != null && !title.trim().isEmpty()) {
             TaskRepository.add(title.trim());
         }
