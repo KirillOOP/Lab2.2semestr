@@ -26,7 +26,7 @@ public class CompleteTaskController extends HttpServlet {
                 int id = Integer.parseInt(idParam);
                 TaskRepository.markCompleted(id);
             } catch (NumberFormatException e) {
-                // Некоректний параметр — ігноруємо, просто переходимо до списку
+                // якщо некоректний параметр то ігноруємо і переходимо до списку
             }
         }
 
