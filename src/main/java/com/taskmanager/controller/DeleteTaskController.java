@@ -26,7 +26,7 @@ public class DeleteTaskController extends HttpServlet {
                 int id = Integer.parseInt(idParam);
                 TaskRepository.delete(id);
             } catch (NumberFormatException e) {
-                // Некоректний параметр — ігноруємо
+                // якщо некоректний параметр то ігноруємо
             }
         }
 
