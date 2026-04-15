@@ -1,0 +1,264 @@
+/* ============================================
+   Task Manager — стилі застосунку
+   ============================================ */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    min-height: 100vh;
+    padding: 24px 16px;
+}
+
+/* ---- Контейнер ---- */
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* ---- Заголовок ---- */
+header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* ---- Секції ---- */
+section {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+section h2 {
+    font-size: 1.1rem;
+    color: #444;
+    margin-bottom: 16px;
+}
+
+/* ---- Форма додавання ---- */
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.input-text {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+    outline: none;
+}
+
+.input-text:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+/* ---- Кнопки ---- */
+.btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background-color: #4f46e5;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #4338ca;
+}
+
+.btn-success {
+    background-color: #16a34a;
+    color: #fff;
+}
+
+.btn-success:hover {
+    background-color: #15803d;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.btn-sm {
+    padding: 5px 12px;
+    font-size: 0.82rem;
+}
+
+/* ---- Фільтри ---- */
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+}
+
+.filter-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-right: 4px;
+}
+
+.btn-filter {
+    background-color: #f3f4f6;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+}
+
+.btn-filter:hover {
+    background-color: #e5e7eb;
+}
+
+.btn-filter.active {
+    background-color: #4f46e5;
+    color: #fff;
+    border-color: #4f46e5;
+}
+
+/* ---- Таблиця задач ---- */
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+}
+
+.task-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background-color: #f9fafb;
+    color: #6b7280;
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.task-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    vertical-align: middle;
+}
+
+.task-table tr:last-child td {
+    border-bottom: none;
+}
+
+.task-table tr:hover td {
+    background-color: #fafafa;
+}
+
+.row-completed td {
+    opacity: 0.65;
+}
+
+.col-id {
+    width: 50px;
+    color: #9ca3af;
+    font-size: 0.82rem;
+}
+
+.col-status {
+    width: 140px;
+}
+
+.col-actions {
+    width: 170px;
+    white-space: nowrap;
+}
+
+.col-actions .btn + .btn {
+    margin-left: 6px;
+}
+
+/* ---- Бейджі статусу ---- */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.badge-active {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.badge-done {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+/* ---- Порожній стан ---- */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #9ca3af;
+    font-size: 0.95rem;
+}
+
+/* ---- Лічильник ---- */
+.task-count {
+    margin-top: 14px;
+    text-align: right;
+    font-size: 0.85rem;
+    color: #9ca3af;
+}
+
+/* ---- Адаптивність ---- */
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+    }
+
+    .col-actions {
+        width: auto;
+    }
+
+    .task-table th:first-child,
+    .task-table td:first-child {
+        display: none;
+    }
+}
